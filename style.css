@@ -64,6 +64,27 @@ details > .scope-button { margin-bottom: .45rem; }
 .study-heading #scope { margin: 0; }
 #fullscreen { flex-shrink: 0; font-size: .9rem; }
 .study-focus header, .study-focus #library, .study-focus .toolbar { display: none; }
-.study-focus main { padding-top: max(1rem, env(safe-area-inset-top)); }
-.study-focus .card { min-height: clamp(11rem, 36vh, 21rem); }
+body.study-focus { overflow: hidden; }
+.study-focus main {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: max(1rem, env(safe-area-inset-top))
+           max(1rem, env(safe-area-inset-right))
+           max(1rem, env(safe-area-inset-bottom))
+           max(1rem, env(safe-area-inset-left));
+}
+.study-focus #study {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  width: min(100%, 44rem);
+  margin-inline: auto;
+}
+.study-focus .study-heading { margin-top: 0; }
+.study-focus #card { flex: 1; min-height: 9rem; }
 .study-focus #complete { min-height: 0; }
