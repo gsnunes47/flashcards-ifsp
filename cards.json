@@ -1,0 +1,735 @@
+[
+  {
+    "id": "lab-1",
+    "title": "Redes e IP",
+    "cards": [
+      {
+        "id": "1-1",
+        "question": "O que o DNS faz quando você consulta um domínio?",
+        "answer": "Resolve o nome consultado. Registros A retornam endereços IPv4 e registros AAAA retornam endereços IPv6."
+      },
+      {
+        "id": "1-2",
+        "question": "O que significa o TTL de um registro DNS?",
+        "answer": "O tempo, em segundos, durante o qual a resposta pode ser mantida em cache."
+      },
+      {
+        "id": "1-3",
+        "question": "Quantos bits tem um endereço IPv4 e como eles são representados?",
+        "answer": "32 bits, em quatro octetos. Cada octeto vai de 0 a 255."
+      },
+      {
+        "id": "1-4",
+        "question": "O que indica o número /24 em um endereço IPv4 escrito em CIDR?",
+        "answer": "Os primeiros 24 bits identificam o prefixo de rede e os 8 restantes identificam endereços dentro dela."
+      },
+      {
+        "id": "1-5",
+        "question": "Quando um host usa o gateway padrão?",
+        "answer": "Quando precisa alcançar um destino fora da rede local e não existe uma rota mais específica."
+      },
+      {
+        "id": "1-6",
+        "question": "O que o NAT traduz?",
+        "answer": "Endereços IP ao encaminhar tráfego entre redes."
+      },
+      {
+        "id": "1-7",
+        "question": "Como o PAT permite que vários dispositivos compartilhem um único IPv4 público?",
+        "answer": "Traduz endereços e portas para distinguir as conexões de cada dispositivo."
+      },
+      {
+        "id": "1-8",
+        "question": "Como o IP privado dinâmico costuma ser atribuído em uma rede doméstica?",
+        "answer": "Por DHCP, que concede o endereço por um período. O endereço pode mudar."
+      },
+      {
+        "id": "1-9",
+        "question": "Como manter o mesmo IP privado para um serviço?",
+        "answer": "Configure um IP fixo no dispositivo ou uma reserva no servidor DHCP."
+      },
+      {
+        "id": "1-10",
+        "question": "Qual a diferença entre IP público dinâmico e estático?",
+        "answer": "O dinâmico pode mudar conforme a alocação da operadora. O estático permanece atribuído ao cliente."
+      }
+    ]
+  },
+  {
+    "id": "lab-2",
+    "title": "Segurança e comunicação de redes",
+    "cards": [
+      {
+        "id": "2-1",
+        "question": "Para que servem as portas TCP e UDP?",
+        "answer": "Identificam os pontos de comunicação na camada de transporte, permitindo direcionar os dados ao socket correto."
+      },
+      {
+        "id": "2-2",
+        "question": "O que o TCP oferece à aplicação?",
+        "answer": "Um fluxo de bytes confiável e ordenado, com retransmissão para recuperar perdas."
+      },
+      {
+        "id": "2-3",
+        "question": "Que garantias de entrega o UDP oferece?",
+        "answer": "O UDP envia datagramas sem garantir entrega, ordem nem eliminação de duplicatas."
+      },
+      {
+        "id": "2-4",
+        "question": "Quais configurações um servidor DHCP normalmente fornece ao cliente?",
+        "answer": "Endereço IP, máscara de sub-rede, gateway padrão e servidores DNS."
+      },
+      {
+        "id": "2-5",
+        "question": "O que um endereço MAC identifica?",
+        "answer": "Uma interface de rede na camada de enlace. Wi-Fi e Ethernet podem ter endereços MAC diferentes."
+      },
+      {
+        "id": "2-6",
+        "question": "O que o ARP resolve?",
+        "answer": "Descobre o endereço MAC associado a um endereço IPv4 no enlace local."
+      },
+      {
+        "id": "2-7",
+        "question": "Qual é a função da camada 1 do modelo OSI?",
+        "answer": "Física. Transmite bits por sinais elétricos, ópticos ou de rádio."
+      },
+      {
+        "id": "2-8",
+        "question": "Qual é a função da camada 2 do modelo OSI?",
+        "answer": "Enlace. Encaminha quadros no enlace local, usando endereços MAC em tecnologias como Ethernet."
+      },
+      {
+        "id": "2-9",
+        "question": "Qual é a função da camada 3 do modelo OSI?",
+        "answer": "Rede. Endereça e encaminha pacotes entre redes, como no IP."
+      },
+      {
+        "id": "2-10",
+        "question": "Qual é a função da camada 4 do modelo OSI?",
+        "answer": "Transporte. Faz a comunicação entre aplicações, com protocolos como TCP e UDP."
+      },
+      {
+        "id": "2-11",
+        "question": "Qual é a função da camada 5 do modelo OSI?",
+        "answer": "Sessão. Organiza e sincroniza sessões de comunicação."
+      },
+      {
+        "id": "2-12",
+        "question": "Qual é a função da camada 6 do modelo OSI?",
+        "answer": "Apresentação. Lida com representação e transformação de dados, como codificação, compressão e criptografia no modelo conceitual."
+      },
+      {
+        "id": "2-13",
+        "question": "Qual é a função da camada 7 do modelo OSI?",
+        "answer": "Aplicação. Fornece protocolos de comunicação às aplicações, como HTTP."
+      },
+      {
+        "id": "2-14",
+        "question": "A quais camadas do OSI os padrões IEEE 802 se relacionam principalmente?",
+        "answer": "Física e enlace."
+      },
+      {
+        "id": "2-15",
+        "question": "Qual família IEEE 802 inclui padrões de bridges e VLANs?",
+        "answer": "IEEE 802.1."
+      },
+      {
+        "id": "2-16",
+        "question": "Qual padrão IEEE 802 descreve o LLC?",
+        "answer": "IEEE 802.2, que trata do controle de enlace lógico."
+      },
+      {
+        "id": "2-17",
+        "question": "Qual padrão IEEE 802 corresponde à Ethernet?",
+        "answer": "IEEE 802.3."
+      },
+      {
+        "id": "2-18",
+        "question": "Qual família IEEE 802 corresponde ao Wi-Fi?",
+        "answer": "IEEE 802.11."
+      },
+      {
+        "id": "2-19",
+        "question": "Qual família IEEE 802 trata de redes pessoais sem fio?",
+        "answer": "IEEE 802.15. O Zigbee usa o IEEE 802.15.4 nas camadas inferiores."
+      },
+      {
+        "id": "2-20",
+        "question": "Qual família IEEE 802 está associada ao WiMAX?",
+        "answer": "IEEE 802.16."
+      },
+      {
+        "id": "2-21",
+        "question": "Quem recebe um envio unicast?",
+        "answer": "Um destino específico."
+      },
+      {
+        "id": "2-22",
+        "question": "Quem recebe um broadcast de enlace?",
+        "answer": "Os dispositivos do mesmo domínio de broadcast."
+      },
+      {
+        "id": "2-23",
+        "question": "Quem recebe um multicast?",
+        "answer": "Os participantes do grupo multicast de destino."
+      },
+      {
+        "id": "2-24",
+        "question": "Quais são as portas tradicionais do FTP?",
+        "answer": "TCP 21 para controle e TCP 20 para dados no modo ativo clássico."
+      },
+      {
+        "id": "2-25",
+        "question": "Qual é a porta padrão do SSH?",
+        "answer": "TCP 22."
+      },
+      {
+        "id": "2-26",
+        "question": "Qual é a porta padrão do Telnet?",
+        "answer": "TCP 23."
+      },
+      {
+        "id": "2-27",
+        "question": "Qual porta é usada tradicionalmente no SMTP entre servidores?",
+        "answer": "TCP 25."
+      },
+      {
+        "id": "2-28",
+        "question": "Qual é a porta padrão do DNS convencional?",
+        "answer": "Porta 53, em UDP ou TCP."
+      },
+      {
+        "id": "2-29",
+        "question": "Quais portas o DHCPv4 usa?",
+        "answer": "UDP 67 no servidor e UDP 68 no cliente."
+      },
+      {
+        "id": "2-30",
+        "question": "Qual é a porta padrão do HTTP?",
+        "answer": "80."
+      },
+      {
+        "id": "2-31",
+        "question": "Qual é a porta padrão do POP3?",
+        "answer": "TCP 110."
+      },
+      {
+        "id": "2-32",
+        "question": "Qual é a porta padrão do IMAP?",
+        "answer": "TCP 143."
+      },
+      {
+        "id": "2-33",
+        "question": "Quais são as portas tradicionais do SNMP?",
+        "answer": "UDP 161 para consultas ao agente e UDP 162 para notificações."
+      },
+      {
+        "id": "2-34",
+        "question": "Qual é a porta padrão do HTTPS?",
+        "answer": "443."
+      }
+    ]
+  },
+  {
+    "id": "lab-3",
+    "title": "Redes e segurança",
+    "cards": [
+      {
+        "id": "3-1",
+        "question": "O que um hub faz com o sinal recebido?",
+        "answer": "Repete o sinal nas demais portas. Opera na camada física."
+      },
+      {
+        "id": "3-2",
+        "question": "O que uma bridge usa para encaminhar quadros entre segmentos?",
+        "answer": "Endereços MAC. Opera na camada de enlace."
+      },
+      {
+        "id": "3-3",
+        "question": "Qual é a função de um repetidor?",
+        "answer": "Regenerar o sinal para ampliar seu alcance. Opera na camada física."
+      },
+      {
+        "id": "3-4",
+        "question": "O que um switch de camada 2 usa para encaminhar quadros?",
+        "answer": "A tabela de endereços MAC, que associa endereços às portas do switch."
+      },
+      {
+        "id": "3-5",
+        "question": "O que um roteador usa para encaminhar pacotes entre redes?",
+        "answer": "O endereço IP de destino e a tabela de roteamento."
+      },
+      {
+        "id": "3-6",
+        "question": "O que um modem faz?",
+        "answer": "Adapta os sinais digitais ao meio de transmissão da operadora."
+      },
+      {
+        "id": "3-7",
+        "question": "O que um access point oferece?",
+        "answer": "Acesso sem fio à rede local."
+      },
+      {
+        "id": "3-8",
+        "question": "O que é um domínio de colisão e como hubs e switches o afetam?",
+        "answer": "É um segmento onde transmissões simultâneas podem colidir. O hub compartilha o domínio. O switch o separa por porta, e enlaces full-duplex não sofrem colisões."
+      },
+      {
+        "id": "3-9",
+        "question": "O que é um domínio de broadcast e como ele pode ser separado?",
+        "answer": "É o conjunto que recebe o mesmo broadcast de enlace. Interfaces roteadas e VLANs separam esses domínios."
+      },
+      {
+        "id": "3-10",
+        "question": "Qual a diferença entre par trançado e coaxial?",
+        "answer": "Ambos transportam sinais elétricos. O primeiro usa pares de fios torcidos e o segundo usa um condutor central cercado por blindagem."
+      },
+      {
+        "id": "3-11",
+        "question": "Que tipo de sinal a fibra óptica transporta?",
+        "answer": "Pulsos de luz."
+      },
+      {
+        "id": "3-12",
+        "question": "Como o Wi-Fi transmite dados?",
+        "answer": "Por ondas de rádio."
+      },
+      {
+        "id": "3-13",
+        "question": "Qual conector é convencionalmente chamado de RJ45 em redes Ethernet?",
+        "answer": "O conector modular 8P8C, comum em cabos Ethernet de par trançado."
+      },
+      {
+        "id": "3-14",
+        "question": "O que uma VLAN faz?",
+        "answer": "Cria uma rede local lógica com seu próprio domínio de broadcast."
+      },
+      {
+        "id": "3-15",
+        "question": "Qual a diferença entre porta access e porta trunk?",
+        "answer": "Uma access normalmente atende uma VLAN. Uma trunk transporta tráfego de múltiplas VLANs."
+      },
+      {
+        "id": "3-16",
+        "question": "Para que serve o IEEE 802.1Q?",
+        "answer": "Define a marcação de VLAN em quadros Ethernet."
+      },
+      {
+        "id": "3-17",
+        "question": "O que é necessário para duas VLANs trocarem tráfego IP?",
+        "answer": "Roteamento entre VLANs, feito por um roteador ou switch de camada 3."
+      },
+      {
+        "id": "3-18",
+        "question": "O que o STP evita e como?",
+        "answer": "Loops de camada 2. Coloca caminhos redundantes em estado de bloqueio quando necessário."
+      },
+      {
+        "id": "3-19",
+        "question": "Qual padrão está associado ao STP clássico e o que o RSTP melhora?",
+        "answer": "O STP clássico é associado ao IEEE 802.1D. O RSTP converge mais rápido."
+      },
+      {
+        "id": "3-20",
+        "question": "Onde é usado o CSMA/CD?",
+        "answer": "Em Ethernet compartilhada ou half-duplex. O mecanismo detecta colisões."
+      },
+      {
+        "id": "3-21",
+        "question": "Onde é usado o CSMA/CA?",
+        "answer": "No Wi-Fi. O mecanismo procura reduzir a chance de colisões."
+      },
+      {
+        "id": "3-22",
+        "question": "Qual a diferença entre roteamento estático e dinâmico?",
+        "answer": "Rotas estáticas são configuradas manualmente. Rotas dinâmicas são aprendidas por protocolos de roteamento."
+      },
+      {
+        "id": "3-23",
+        "question": "Qual métrica o RIP usa?",
+        "answer": "Contagem de saltos."
+      },
+      {
+        "id": "3-24",
+        "question": "Como o OSPF escolhe caminhos?",
+        "answer": "Calcula caminhos de menor custo a partir das informações de topologia."
+      },
+      {
+        "id": "3-25",
+        "question": "Para que serve o BGP?",
+        "answer": "Troca informações de alcance e aplica políticas de roteamento entre sistemas autônomos."
+      },
+      {
+        "id": "3-26",
+        "question": "Quais são IGPs, RIP, OSPF ou BGP?",
+        "answer": "RIP e OSPF. O BGP é um protocolo de roteamento exterior."
+      },
+      {
+        "id": "3-27",
+        "question": "Em que faixa operam 802.11a, 802.11b e 802.11g?",
+        "answer": "802.11a usa 5 GHz. 802.11b e 802.11g usam 2,4 GHz."
+      },
+      {
+        "id": "3-28",
+        "question": "Quais padrões correspondem ao Wi-Fi 4 e Wi-Fi 5?",
+        "answer": "Wi-Fi 4 é 802.11n e Wi-Fi 5 é 802.11ac."
+      },
+      {
+        "id": "3-29",
+        "question": "Quais padrões correspondem ao Wi-Fi 6 e Wi-Fi 7?",
+        "answer": "Wi-Fi 6 e 6E usam 802.11ax. Wi-Fi 7 usa 802.11be."
+      },
+      {
+        "id": "3-30",
+        "question": "Qual a diferença prática entre 2,4 GHz e 5 GHz?",
+        "answer": "2,4 GHz geralmente alcança mais longe e sofre mais interferência. 5 GHz costuma oferecer mais capacidade e menor alcance."
+      },
+      {
+        "id": "3-31",
+        "question": "Qual geração introduziu o uso da faixa de 6 GHz no Wi-Fi?",
+        "answer": "Wi-Fi 6E, que acrescenta canais nessa faixa."
+      },
+      {
+        "id": "3-32",
+        "question": "Qual foi o sucessor inicial do WEP?",
+        "answer": "WPA. O WEP é considerado inseguro."
+      },
+      {
+        "id": "3-33",
+        "question": "Qual combinação criptográfica é típica do WPA2?",
+        "answer": "AES-CCMP."
+      },
+      {
+        "id": "3-34",
+        "question": "O que o WPA3 aprimora?",
+        "answer": "Os mecanismos de autenticação e proteção. Em redes pessoais, usa SAE para autenticação por senha."
+      },
+      {
+        "id": "3-35",
+        "question": "O que é EAP?",
+        "answer": "Uma estrutura que suporta diferentes métodos de autenticação."
+      },
+      {
+        "id": "3-36",
+        "question": "O que cada letra da tríade CID representa?",
+        "answer": "Confidencialidade protege contra acesso indevido. Integridade protege contra alterações indevidas. Disponibilidade mantém os recursos acessíveis quando necessários."
+      },
+      {
+        "id": "3-37",
+        "question": "O que a autenticidade verifica?",
+        "answer": "A identidade de uma parte ou a origem de uma informação."
+      },
+      {
+        "id": "3-38",
+        "question": "Qual é o objetivo do não repúdio?",
+        "answer": "Fornecer evidências que dificultem negar a autoria ou a realização de uma ação."
+      },
+      {
+        "id": "3-39",
+        "question": "Como funcionam as chaves na criptografia simétrica?",
+        "answer": "As partes usam a mesma chave secreta para criptografar e descriptografar."
+      },
+      {
+        "id": "3-40",
+        "question": "Como funcionam as chaves na criptografia assimétrica?",
+        "answer": "Usa um par de chaves, uma pública e uma privada. Aplica-se, entre outros casos, a assinaturas e ao estabelecimento de chaves."
+      },
+      {
+        "id": "3-41",
+        "question": "Qual tipo de criptografia costuma ser mais rápido para grandes volumes de dados?",
+        "answer": "A simétrica."
+      },
+      {
+        "id": "3-42",
+        "question": "Como se classificam AES e DES?",
+        "answer": "São cifras simétricas. O DES é obsoleto."
+      },
+      {
+        "id": "3-43",
+        "question": "Em que problemas matemáticos se baseiam RSA e ECC?",
+        "answer": "A segurança do RSA está ligada à fatoração de inteiros. A ECC usa problemas em curvas elípticas."
+      },
+      {
+        "id": "3-44",
+        "question": "O que uma função hash criptográfica produz?",
+        "answer": "Um resumo de tamanho fixo a partir de uma entrada de tamanho variável. O hash é unidirecional e pode apoiar a verificação de integridade."
+      },
+      {
+        "id": "3-45",
+        "question": "Quais hashes clássicos devem ser evitados quando resistência a colisões importa?",
+        "answer": "MD5 e SHA-1."
+      },
+      {
+        "id": "3-46",
+        "question": "A qual família pertence o SHA-256?",
+        "answer": "SHA-2."
+      },
+      {
+        "id": "3-47",
+        "question": "Como armazenar senhas de forma apropriada?",
+        "answer": "Use uma função de derivação adequada, como Argon2, bcrypt ou scrypt, com salt individual."
+      },
+      {
+        "id": "3-48",
+        "question": "Quais chaves geram e verificam uma assinatura digital?",
+        "answer": "A privada gera a assinatura. A pública verifica."
+      },
+      {
+        "id": "3-49",
+        "question": "Quais propriedades uma assinatura digital oferece?",
+        "answer": "Autenticidade e integridade. Pode apoiar o não repúdio. Confidencialidade exige proteção adicional."
+      },
+      {
+        "id": "3-50",
+        "question": "Que informação um certificado digital associa a uma identidade?",
+        "answer": "Uma chave pública. X.509 é um padrão comum de certificado."
+      },
+      {
+        "id": "3-51",
+        "question": "O que significam CA e PKI?",
+        "answer": "CA é a autoridade certificadora. PKI é a infraestrutura usada para gerenciar e validar chaves públicas e certificados."
+      },
+      {
+        "id": "3-52",
+        "question": "Como SSL, TLS e HTTPS se relacionam?",
+        "answer": "SSL é o antecessor obsoleto do TLS. HTTPS usa TLS para proteger o HTTP."
+      },
+      {
+        "id": "3-53",
+        "question": "O que o TLS oferece a uma conexão?",
+        "answer": "Confidencialidade, integridade e autenticação, normalmente do servidor."
+      },
+      {
+        "id": "3-54",
+        "question": "O que é uma VPN?",
+        "answer": "Uma conexão lógica privada estabelecida sobre outra rede, normalmente a internet."
+      },
+      {
+        "id": "3-55",
+        "question": "O que é tunelamento?",
+        "answer": "Encapsular um protocolo dentro de outro. O túnel pode usar proteção criptográfica adicional."
+      },
+      {
+        "id": "3-56",
+        "question": "Em que camada atua o IPsec?",
+        "answer": "Na camada de rede, protegendo tráfego IP."
+      },
+      {
+        "id": "3-57",
+        "question": "Como PPTP e L2TP se relacionam com VPNs?",
+        "answer": "PPTP é um protocolo legado e inseguro. L2TP faz tunelamento de camada 2 e costuma ser combinado com IPsec para proteção."
+      },
+      {
+        "id": "3-58",
+        "question": "Que protocolo de segurança o OpenVPN utiliza?",
+        "answer": "TLS."
+      },
+      {
+        "id": "3-59",
+        "question": "Que protocolo de transporte o WireGuard utiliza?",
+        "answer": "UDP."
+      },
+      {
+        "id": "3-60",
+        "question": "Qual a diferença entre ataque ativo e passivo?",
+        "answer": "O passivo observa a comunicação. O ativo interfere no tráfego, no conteúdo ou no funcionamento do sistema."
+      },
+      {
+        "id": "3-61",
+        "question": "Qual a diferença entre sniffing e análise de tráfego?",
+        "answer": "Sniffing captura tráfego. A análise de tráfego observa padrões como volume, horários ou destinos."
+      },
+      {
+        "id": "3-62",
+        "question": "O que são replay e spoofing?",
+        "answer": "Replay reapresenta uma mensagem previamente capturada. Spoofing falsifica identidade ou endereço."
+      },
+      {
+        "id": "3-63",
+        "question": "O que caracteriza um ataque man-in-the-middle?",
+        "answer": "Um intermediário se posiciona entre duas partes para interceptar a comunicação, podendo também alterá-la."
+      },
+      {
+        "id": "3-64",
+        "question": "Qual a diferença entre DoS e DDoS?",
+        "answer": "Ambos buscam causar indisponibilidade. DDoS distribui o ataque entre múltiplas origens."
+      },
+      {
+        "id": "3-65",
+        "question": "Qual a diferença entre filtro de pacotes e firewall stateful?",
+        "answer": "O filtro de pacotes decide por atributos como IP, porta e protocolo. O stateful também considera o estado das conexões."
+      },
+      {
+        "id": "3-66",
+        "question": "O que distingue um WAF?",
+        "answer": "É um firewall de aplicação especializado em tráfego e aplicações web."
+      },
+      {
+        "id": "3-67",
+        "question": "O que caracteriza uma arquitetura dual-homed host?",
+        "answer": "Usa um host com duas interfaces de rede para separar redes."
+      },
+      {
+        "id": "3-68",
+        "question": "O que caracteriza uma arquitetura screened host?",
+        "answer": "Combina um roteador de filtragem e um host bastião."
+      },
+      {
+        "id": "3-69",
+        "question": "O que caracteriza uma screened subnet e qual é a função da DMZ?",
+        "answer": "A screened subnet usa uma sub-rede intermediária isolada. A DMZ abriga serviços expostos em um segmento separado da rede interna."
+      },
+      {
+        "id": "3-70",
+        "question": "Qual a diferença entre forward proxy e reverse proxy?",
+        "answer": "O forward proxy representa clientes perante servidores. O reverse proxy representa servidores perante clientes."
+      },
+      {
+        "id": "3-71",
+        "question": "Que funções um proxy pode oferecer além de intermediar a comunicação?",
+        "answer": "Cache, filtragem e controle de acesso."
+      },
+      {
+        "id": "3-72",
+        "question": "Qual a diferença entre IDS e IPS?",
+        "answer": "IDS detecta e alerta. IPS detecta e pode bloquear tráfego."
+      },
+      {
+        "id": "3-73",
+        "question": "Qual a diferença entre detecção por assinatura e por anomalia?",
+        "answer": "Assinatura procura padrões conhecidos. Anomalia procura desvios do comportamento esperado."
+      },
+      {
+        "id": "3-74",
+        "question": "Qual é a sequência do three-way handshake do TCP?",
+        "answer": "Cliente envia SYN, servidor responde SYN-ACK e cliente envia ACK."
+      },
+      {
+        "id": "3-75",
+        "question": "Qual a diferença entre controle de fluxo e controle de congestionamento?",
+        "answer": "Fluxo protege a capacidade do receptor. Congestionamento ajusta o envio à capacidade da rede."
+      },
+      {
+        "id": "3-76",
+        "question": "Para que servem ACK, retransmissão e janela deslizante no TCP?",
+        "answer": "ACK confirma recebimento. Retransmissão recupera perdas. A janela permite manter vários bytes em trânsito antes de obter confirmação."
+      },
+      {
+        "id": "3-77",
+        "question": "Para que serve o VLSM?",
+        "answer": "Permite usar prefixos de tamanhos diferentes para adequar cada sub-rede à quantidade de endereços necessária."
+      },
+      {
+        "id": "3-78",
+        "question": "Como calcular o total de endereços IPv4 de um prefixo /p?",
+        "answer": "2^(32 − p)."
+      },
+      {
+        "id": "3-79",
+        "question": "Como calcular o número convencional de hosts e quais prefixos são exceções?",
+        "answer": "Subtraia 2 do total pelos endereços de rede e broadcast. /31 pode usar ambos os endereços em enlaces ponto a ponto, e /32 representa um único endereço."
+      },
+      {
+        "id": "3-80",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /24?",
+        "answer": "255.255.255.0 e 254 hosts."
+      },
+      {
+        "id": "3-81",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /25?",
+        "answer": "255.255.255.128 e 126 hosts."
+      },
+      {
+        "id": "3-82",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /26?",
+        "answer": "255.255.255.192 e 62 hosts."
+      },
+      {
+        "id": "3-83",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /27?",
+        "answer": "255.255.255.224 e 30 hosts."
+      },
+      {
+        "id": "3-84",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /28?",
+        "answer": "255.255.255.240 e 14 hosts."
+      },
+      {
+        "id": "3-85",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /29?",
+        "answer": "255.255.255.248 e 6 hosts."
+      },
+      {
+        "id": "3-86",
+        "question": "Qual é a máscara decimal e quantos hosts convencionais cabem em um /30?",
+        "answer": "255.255.255.252 e 2 hosts."
+      },
+      {
+        "id": "3-87",
+        "question": "Qual é a menor sub-rede IPv4 convencional que comporta 50 hosts?",
+        "answer": "/26, que oferece 62 hosts utilizáveis. /27 oferece 30."
+      },
+      {
+        "id": "3-88",
+        "question": "Que ferramenta verifica alcançabilidade e mede tempo de ida e volta com ICMP?",
+        "answer": "ping."
+      },
+      {
+        "id": "3-89",
+        "question": "Que ferramenta mostra os saltos até um destino?",
+        "answer": "traceroute no Linux ou tracert no Windows."
+      },
+      {
+        "id": "3-90",
+        "question": "Como consultar os endereços das interfaces no Linux e no Windows?",
+        "answer": "ip addr no Linux e ipconfig no Windows. ifconfig é uma ferramenta legada no Linux."
+      },
+      {
+        "id": "3-91",
+        "question": "Como consultar a tabela de rotas no Linux?",
+        "answer": "ip route."
+      },
+      {
+        "id": "3-92",
+        "question": "Como consultar associações entre IP e MAC no Linux?",
+        "answer": "ip neigh mostra vizinhos. arp -a exibe o cache ARP IPv4."
+      },
+      {
+        "id": "3-93",
+        "question": "Que ferramentas fazem consultas DNS?",
+        "answer": "dig e nslookup."
+      },
+      {
+        "id": "3-94",
+        "question": "Que ferramentas mostram conexões e sockets?",
+        "answer": "ss e netstat."
+      },
+      {
+        "id": "3-95",
+        "question": "Que ferramentas capturam tráfego de rede?",
+        "answer": "tcpdump e Wireshark. O Wireshark também disseca protocolos graficamente."
+      },
+      {
+        "id": "3-96",
+        "question": "Para que serve QoS?",
+        "answer": "Prioriza e controla tráfego. Um exemplo é priorizar chamadas de voz sobre downloads."
+      },
+      {
+        "id": "3-97",
+        "question": "Qual a diferença entre latência e jitter?",
+        "answer": "Latência é o atraso. Jitter é a variação do atraso."
+      },
+      {
+        "id": "3-98",
+        "question": "Qual a diferença entre largura de banda e throughput?",
+        "answer": "Largura de banda é a capacidade de transmissão. Throughput é a taxa efetivamente obtida."
+      },
+      {
+        "id": "3-99",
+        "question": "O que é perda de pacotes?",
+        "answer": "A parcela de pacotes transmitidos que não chega ao destino."
+      }
+    ]
+  }
+]
