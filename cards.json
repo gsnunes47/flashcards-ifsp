@@ -52,51 +52,6 @@
         "id": "1-10",
         "question": "Qual a diferença entre IP público dinâmico e estático?",
         "answer": "O dinâmico pode mudar conforme a alocação da operadora. O estático permanece atribuído ao cliente."
-      },
-      {
-        "id": "1-11",
-        "question": "Quais são as três faixas IPv4 privadas da RFC 1918?",
-        "answer": "10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
-      },
-      {
-        "id": "1-12",
-        "question": "172.20.4.8 e 172.32.4.8 são IPv4 privados da RFC 1918?",
-        "answer": "Só 172.20.4.8. A faixa privada começa em 172.16 e termina em 172.31."
-      },
-      {
-        "id": "1-13",
-        "question": "Quantos bits tem um endereço IPv6 e como ele é escrito?",
-        "answer": "128 bits, normalmente em oito grupos hexadecimais separados por dois-pontos."
-      },
-      {
-        "id": "1-14",
-        "question": "Como encurtar 2001:0db8:0000:0000:0000:0000:0000:0042?",
-        "answer": "2001:db8::42. Retire zeros iniciais dos grupos e use :: uma vez para uma sequência de grupos zerados."
-      },
-      {
-        "id": "1-15",
-        "question": "Qual é a função de um IPv6 link-local e qual é seu prefixo?",
-        "answer": "Comunicação no próprio enlace, sem encaminhamento por roteadores. Prefixo fe80::/10."
-      },
-      {
-        "id": "1-16",
-        "question": "Qual registro DNS usar para um apelido que aponta para outro nome?",
-        "answer": "CNAME."
-      },
-      {
-        "id": "1-17",
-        "question": "Você administra um domínio e precisa indicar quem recebe seus e-mails. Qual registro usar?",
-        "answer": "MX. Valores de preferência menores têm prioridade."
-      },
-      {
-        "id": "1-18",
-        "question": "Quais registros DNS indicam servidores autoritativos e o início de autoridade de uma zona?",
-        "answer": "NS aponta para servidores autoritativos. SOA reúne dados administrativos da zona."
-      },
-      {
-        "id": "1-19",
-        "question": "Quais registros usar para resolução reversa e para publicar um SPF?",
-        "answer": "PTR na resolução reversa de IP para nome. TXT para publicar a política SPF."
       }
     ],
     "topics": []
@@ -134,26 +89,6 @@
         "id": "2-6",
         "question": "O que o ARP resolve?",
         "answer": "Descobre o endereço MAC associado a um endereço IPv4 no enlace local."
-      },
-      {
-        "id": "2-35",
-        "question": "Qual é a ordem das mensagens na negociação inicial DORA do DHCPv4?",
-        "answer": "Discover, Offer, Request, Acknowledge (ACK)."
-      },
-      {
-        "id": "2-36",
-        "question": "Um cliente envia DHCPDISCOVER repetidamente sem receber DHCPOFFER. O que verificar primeiro?",
-        "answer": "Se há servidor DHCP acessível na VLAN ou um relay que encaminhe a solicitação."
-      },
-      {
-        "id": "2-37",
-        "question": "Como um host IPv6 descobre o endereço de enlace de um vizinho?",
-        "answer": "Usa NDP sobre ICMPv6. Envia Neighbor Solicitation e recebe Neighbor Advertisement."
-      },
-      {
-        "id": "2-38",
-        "question": "Um host IPv6 precisa descobrir o roteador padrão. Que mecanismo usa?",
-        "answer": "NDP. O host pode enviar Router Solicitation e aprender a rota padrão por Router Advertisement."
       }
     ],
     "topics": [
@@ -195,26 +130,6 @@
             "id": "2-13",
             "question": "Qual é a função da camada 7 do modelo OSI?",
             "answer": "Aplicação. Fornece protocolos de comunicação às aplicações, como HTTP."
-          },
-          {
-            "id": "2-39",
-            "question": "Quais são as camadas do modelo TCP/IP de quatro camadas, da superior à inferior?",
-            "answer": "Aplicação, transporte, internet e acesso à rede."
-          },
-          {
-            "id": "2-40",
-            "question": "No modelo TCP/IP, onde ficam HTTP, TCP, IP e Ethernet?",
-            "answer": "HTTP na aplicação, TCP no transporte, IP na internet e Ethernet no acesso à rede."
-          },
-          {
-            "id": "2-41",
-            "question": "Como uma mensagem HTTP sobre TCP percorre as camadas antes da transmissão?",
-            "answer": "Dados HTTP → segmento TCP → pacote IP → quadro de enlace → bits no meio."
-          },
-          {
-            "id": "2-42",
-            "question": "Ao atravessar um roteador Ethernet, o que acontece com os MACs e com o IP de destino, sem NAT?",
-            "answer": "O quadro é recriado para o próximo enlace com outros MACs. O IP de destino permanece."
           }
         ],
         "topics": []
@@ -257,46 +172,6 @@
             "id": "2-20",
             "question": "Qual família IEEE 802 está associada ao WiMAX?",
             "answer": "IEEE 802.16."
-          },
-          {
-            "id": "2-43",
-            "question": "Qual é a diferença de alcance entre PAN, LAN, MAN e WAN?",
-            "answer": "PAN é pessoal, LAN é local, MAN é metropolitana e WAN cobre grandes distâncias."
-          },
-          {
-            "id": "2-44",
-            "question": "Um relógio Bluetooth, a rede de um laboratório, uma rede que interliga prédios pela cidade e um enlace entre estados exemplificam quais redes, nessa ordem?",
-            "answer": "PAN, LAN, MAN e WAN."
-          },
-          {
-            "id": "2-45",
-            "question": "O que a família IEEE 802.1 cobre no contexto de redes locais?",
-            "answer": "Padrões de bridges e redes locais, incluindo VLANs."
-          },
-          {
-            "id": "2-46",
-            "question": "O que o IEEE 802.2 define?",
-            "answer": "LLC, o controle de enlace lógico."
-          },
-          {
-            "id": "2-47",
-            "question": "Qual tecnologia usa o IEEE 802.3?",
-            "answer": "Ethernet."
-          },
-          {
-            "id": "2-48",
-            "question": "Qual tecnologia usa a família IEEE 802.11?",
-            "answer": "Wi-Fi."
-          },
-          {
-            "id": "2-49",
-            "question": "Qual tipo de rede a família IEEE 802.15 cobre?",
-            "answer": "Redes pessoais sem fio, ou WPAN."
-          },
-          {
-            "id": "2-50",
-            "question": "Qual tecnologia está associada ao IEEE 802.16?",
-            "answer": "WiMAX."
           }
         ],
         "topics": []
@@ -319,11 +194,6 @@
             "id": "2-23",
             "question": "Quem recebe um multicast?",
             "answer": "Os participantes do grupo multicast de destino."
-          },
-          {
-            "id": "2-51",
-            "question": "Que tipo de entrega IPv6 usa para funções que em IPv4 poderiam usar broadcast?",
-            "answer": "Multicast. IPv6 não tem endereços de broadcast."
           }
         ],
         "topics": []
@@ -386,61 +256,6 @@
             "id": "2-34",
             "question": "Qual é a porta padrão do HTTPS?",
             "answer": "443."
-          },
-          {
-            "id": "2-52",
-            "question": "Quais serviços usam tradicionalmente TCP 21 para controle e TCP 20 para dados no modo ativo?",
-            "answer": "O FTP usa as duas portas."
-          },
-          {
-            "id": "2-53",
-            "question": "Que serviço remoto usa TCP 22 por padrão?",
-            "answer": "SSH."
-          },
-          {
-            "id": "2-54",
-            "question": "Que serviço remoto sem criptografia usa TCP 23 por padrão?",
-            "answer": "Telnet."
-          },
-          {
-            "id": "2-55",
-            "question": "Que protocolo usa TCP 25 para transportar e-mail entre servidores?",
-            "answer": "SMTP."
-          },
-          {
-            "id": "2-56",
-            "question": "Que protocolo de resolução de nomes usa UDP e TCP na porta 53?",
-            "answer": "DNS convencional."
-          },
-          {
-            "id": "2-57",
-            "question": "Que protocolo usa UDP 67 no servidor e UDP 68 no cliente?",
-            "answer": "DHCPv4."
-          },
-          {
-            "id": "2-58",
-            "question": "Que protocolo web usa a porta 80 por padrão?",
-            "answer": "HTTP."
-          },
-          {
-            "id": "2-59",
-            "question": "Qual protocolo de acesso a e-mail usa TCP 110 por padrão?",
-            "answer": "POP3."
-          },
-          {
-            "id": "2-60",
-            "question": "Qual protocolo de gerenciamento de e-mail no servidor usa TCP 143 por padrão?",
-            "answer": "IMAP."
-          },
-          {
-            "id": "2-61",
-            "question": "Que protocolo usa UDP 161 para consultas e UDP 162 para notificações?",
-            "answer": "SNMP."
-          },
-          {
-            "id": "2-62",
-            "question": "Que protocolo web protegido por TLS usa a porta 443 por padrão?",
-            "answer": "HTTPS."
           }
         ],
         "topics": []
@@ -470,16 +285,6 @@
             "id": "3-3",
             "question": "Qual é a função de um repetidor?",
             "answer": "Regenerar o sinal para ampliar seu alcance. Opera na camada física."
-          },
-          {
-            "id": "3-100",
-            "question": "Um laboratório tem todos os computadores ligados ao mesmo switch. Qual é a topologia e o efeito de uma falha desse switch?",
-            "answer": "Estrela. A falha do equipamento central interrompe a comunicação que depende dele."
-          },
-          {
-            "id": "3-101",
-            "question": "Como reconhecer topologias barramento, anel e malha em um diagrama?",
-            "answer": "Barramento usa um meio compartilhado. Anel fecha um circuito. Malha oferece múltiplos caminhos entre nós."
           }
         ],
         "topics": [
@@ -579,11 +384,6 @@
             "id": "3-17",
             "question": "O que é necessário para duas VLANs trocarem tráfego IP?",
             "answer": "Roteamento entre VLANs, feito por um roteador ou switch de camada 3."
-          },
-          {
-            "id": "3-102",
-            "question": "Um único enlace entre switches precisa transportar duas VLANs. Qual configuração usar?",
-            "answer": "Porta trunk com identificação de VLAN por IEEE 802.1Q."
           }
         ],
         "topics": []
@@ -767,11 +567,6 @@
             "id": "3-41",
             "question": "Qual tipo de criptografia costuma ser mais rápido para grandes volumes de dados?",
             "answer": "A simétrica."
-          },
-          {
-            "id": "3-103",
-            "question": "Você precisa criar um par Ed25519 para autenticação SSH. Qual comando usar e qual arquivo vai para o servidor?",
-            "answer": "ssh-keygen -t ed25519. Instale apenas a chave pública, arquivo .pub, em authorized_keys da conta remota."
           }
         ],
         "topics": []
@@ -953,26 +748,6 @@
             "id": "3-66",
             "question": "O que distingue um WAF?",
             "answer": "É um firewall de aplicação especializado em tráfego e aplicações web."
-          },
-          {
-            "id": "3-104",
-            "question": "Quais são as cinco tabelas do iptables?",
-            "answer": "filter, nat, mangle, raw e security."
-          },
-          {
-            "id": "3-105",
-            "question": "No iptables, qual tabela decide se o tráfego passa e qual traduz IPs ou portas?",
-            "answer": "filter decide a filtragem. nat faz a tradução."
-          },
-          {
-            "id": "3-106",
-            "question": "Para que servem mangle, raw e security no iptables?",
-            "answer": "mangle altera campos ou marcas. raw permite exceções ao rastreamento de conexões. security aplica regras de controle de acesso obrigatório."
-          },
-          {
-            "id": "3-107",
-            "question": "Um Linux está roteando entre duas redes. Qual cadeia da tabela filter trata os pacotes que só atravessam a máquina?",
-            "answer": "FORWARD."
           }
         ],
         "topics": []
@@ -1082,11 +857,6 @@
             "id": "3-78",
             "question": "Como calcular o total de endereços IPv4 de um prefixo /p?",
             "answer": "2^(32 − p)."
-          },
-          {
-            "id": "3-79",
-            "question": "Como calcular o número convencional de hosts e quais prefixos são exceções?",
-            "answer": "Subtraia 2 do total pelos endereços de rede e broadcast. /31 pode usar ambos os endereços em enlaces ponto a ponto, e /32 representa um único endereço."
           },
           {
             "id": "3-80",
@@ -1206,5 +976,243 @@
         "topics": []
       }
     ]
+  },
+  {
+    "id": "complementos",
+    "title": "Complementos",
+    "standalone": true,
+    "cards": [
+      {
+        "id": "1-11",
+        "question": "Quais são as três faixas IPv4 privadas da RFC 1918?",
+        "answer": "10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16."
+      },
+      {
+        "id": "1-12",
+        "question": "172.20.4.8 e 172.32.4.8 são IPv4 privados da RFC 1918?",
+        "answer": "Só 172.20.4.8. A faixa privada começa em 172.16 e termina em 172.31."
+      },
+      {
+        "id": "1-13",
+        "question": "Quantos bits tem um endereço IPv6 e como ele é escrito?",
+        "answer": "128 bits, normalmente em oito grupos hexadecimais separados por dois-pontos."
+      },
+      {
+        "id": "1-14",
+        "question": "Como encurtar 2001:0db8:0000:0000:0000:0000:0000:0042?",
+        "answer": "2001:db8::42. Retire zeros iniciais dos grupos e use :: uma vez para uma sequência de grupos zerados."
+      },
+      {
+        "id": "1-15",
+        "question": "Qual é a função de um IPv6 link-local e qual é seu prefixo?",
+        "answer": "Comunicação no próprio enlace, sem encaminhamento por roteadores. Prefixo fe80::/10."
+      },
+      {
+        "id": "1-16",
+        "question": "Qual registro DNS usar para um apelido que aponta para outro nome?",
+        "answer": "CNAME."
+      },
+      {
+        "id": "1-17",
+        "question": "Você administra um domínio e precisa indicar quem recebe seus e-mails. Qual registro usar?",
+        "answer": "MX. Valores de preferência menores têm prioridade."
+      },
+      {
+        "id": "1-18",
+        "question": "Quais registros DNS indicam servidores autoritativos e o início de autoridade de uma zona?",
+        "answer": "NS aponta para servidores autoritativos. SOA reúne dados administrativos da zona."
+      },
+      {
+        "id": "1-19",
+        "question": "Quais registros usar para resolução reversa e para publicar um SPF?",
+        "answer": "PTR na resolução reversa de IP para nome. TXT para publicar a política SPF."
+      },
+      {
+        "id": "2-35",
+        "question": "Qual é a ordem das mensagens na negociação inicial DORA do DHCPv4?",
+        "answer": "Discover, Offer, Request, Acknowledge (ACK)."
+      },
+      {
+        "id": "2-36",
+        "question": "Um cliente envia DHCPDISCOVER repetidamente sem receber DHCPOFFER. O que verificar primeiro?",
+        "answer": "Se há servidor DHCP acessível na VLAN ou um relay que encaminhe a solicitação."
+      },
+      {
+        "id": "2-37",
+        "question": "Como um host IPv6 descobre o endereço de enlace de um vizinho?",
+        "answer": "Usa NDP sobre ICMPv6. Envia Neighbor Solicitation e recebe Neighbor Advertisement."
+      },
+      {
+        "id": "2-38",
+        "question": "Um host IPv6 precisa descobrir o roteador padrão. Que mecanismo usa?",
+        "answer": "NDP. O host pode enviar Router Solicitation e aprender a rota padrão por Router Advertisement."
+      },
+      {
+        "id": "2-39",
+        "question": "Quais são as camadas do modelo TCP/IP de quatro camadas, da superior à inferior?",
+        "answer": "Aplicação, transporte, internet e acesso à rede."
+      },
+      {
+        "id": "2-40",
+        "question": "No modelo TCP/IP, onde ficam HTTP, TCP, IP e Ethernet?",
+        "answer": "HTTP na aplicação, TCP no transporte, IP na internet e Ethernet no acesso à rede."
+      },
+      {
+        "id": "2-41",
+        "question": "Como uma mensagem HTTP sobre TCP percorre as camadas antes da transmissão?",
+        "answer": "Dados HTTP → segmento TCP → pacote IP → quadro de enlace → bits no meio."
+      },
+      {
+        "id": "2-42",
+        "question": "Ao atravessar um roteador Ethernet, o que acontece com os MACs e com o IP de destino, sem NAT?",
+        "answer": "O quadro é recriado para o próximo enlace com outros MACs. O IP de destino permanece."
+      },
+      {
+        "id": "2-43",
+        "question": "Qual é a diferença de alcance entre PAN, LAN, MAN e WAN?",
+        "answer": "PAN é pessoal, LAN é local, MAN é metropolitana e WAN cobre grandes distâncias."
+      },
+      {
+        "id": "2-44",
+        "question": "Um relógio Bluetooth, a rede de um laboratório, uma rede que interliga prédios pela cidade e um enlace entre estados exemplificam quais redes, nessa ordem?",
+        "answer": "PAN, LAN, MAN e WAN."
+      },
+      {
+        "id": "2-45",
+        "question": "O que a família IEEE 802.1 cobre no contexto de redes locais?",
+        "answer": "Padrões de bridges e redes locais, incluindo VLANs."
+      },
+      {
+        "id": "2-46",
+        "question": "O que o IEEE 802.2 define?",
+        "answer": "LLC, o controle de enlace lógico."
+      },
+      {
+        "id": "2-47",
+        "question": "Qual tecnologia usa o IEEE 802.3?",
+        "answer": "Ethernet."
+      },
+      {
+        "id": "2-48",
+        "question": "Qual tecnologia usa a família IEEE 802.11?",
+        "answer": "Wi-Fi."
+      },
+      {
+        "id": "2-49",
+        "question": "Qual tipo de rede a família IEEE 802.15 cobre?",
+        "answer": "Redes pessoais sem fio, ou WPAN."
+      },
+      {
+        "id": "2-50",
+        "question": "Qual tecnologia está associada ao IEEE 802.16?",
+        "answer": "WiMAX."
+      },
+      {
+        "id": "2-51",
+        "question": "Que tipo de entrega IPv6 usa para funções que em IPv4 poderiam usar broadcast?",
+        "answer": "Multicast. IPv6 não tem endereços de broadcast."
+      },
+      {
+        "id": "2-52",
+        "question": "Quais serviços usam tradicionalmente TCP 21 para controle e TCP 20 para dados no modo ativo?",
+        "answer": "O FTP usa as duas portas."
+      },
+      {
+        "id": "2-53",
+        "question": "Que serviço remoto usa TCP 22 por padrão?",
+        "answer": "SSH."
+      },
+      {
+        "id": "2-54",
+        "question": "Que serviço remoto sem criptografia usa TCP 23 por padrão?",
+        "answer": "Telnet."
+      },
+      {
+        "id": "2-55",
+        "question": "Que protocolo usa TCP 25 para transportar e-mail entre servidores?",
+        "answer": "SMTP."
+      },
+      {
+        "id": "2-56",
+        "question": "Que protocolo de resolução de nomes usa UDP e TCP na porta 53?",
+        "answer": "DNS convencional."
+      },
+      {
+        "id": "2-57",
+        "question": "Que protocolo usa UDP 67 no servidor e UDP 68 no cliente?",
+        "answer": "DHCPv4."
+      },
+      {
+        "id": "2-58",
+        "question": "Que protocolo web usa a porta 80 por padrão?",
+        "answer": "HTTP."
+      },
+      {
+        "id": "2-59",
+        "question": "Qual protocolo de acesso a e-mail usa TCP 110 por padrão?",
+        "answer": "POP3."
+      },
+      {
+        "id": "2-60",
+        "question": "Qual protocolo de gerenciamento de e-mail no servidor usa TCP 143 por padrão?",
+        "answer": "IMAP."
+      },
+      {
+        "id": "2-61",
+        "question": "Que protocolo usa UDP 161 para consultas e UDP 162 para notificações?",
+        "answer": "SNMP."
+      },
+      {
+        "id": "2-62",
+        "question": "Que protocolo web protegido por TLS usa a porta 443 por padrão?",
+        "answer": "HTTPS."
+      },
+      {
+        "id": "3-100",
+        "question": "Um laboratório tem todos os computadores ligados ao mesmo switch. Qual é a topologia e o efeito de uma falha desse switch?",
+        "answer": "Estrela. A falha do equipamento central interrompe a comunicação que depende dele."
+      },
+      {
+        "id": "3-101",
+        "question": "Como reconhecer topologias barramento, anel e malha em um diagrama?",
+        "answer": "Barramento usa um meio compartilhado. Anel fecha um circuito. Malha oferece múltiplos caminhos entre nós."
+      },
+      {
+        "id": "3-102",
+        "question": "Um único enlace entre switches precisa transportar duas VLANs. Qual configuração usar?",
+        "answer": "Porta trunk com identificação de VLAN por IEEE 802.1Q."
+      },
+      {
+        "id": "3-103",
+        "question": "Você precisa criar um par Ed25519 para autenticação SSH. Qual comando usar e qual arquivo vai para o servidor?",
+        "answer": "ssh-keygen -t ed25519. Instale apenas a chave pública, arquivo .pub, em authorized_keys da conta remota."
+      },
+      {
+        "id": "3-104",
+        "question": "Quais são as cinco tabelas do iptables?",
+        "answer": "filter, nat, mangle, raw e security."
+      },
+      {
+        "id": "3-105",
+        "question": "No iptables, qual tabela decide se o tráfego passa e qual traduz IPs ou portas?",
+        "answer": "filter decide a filtragem. nat faz a tradução."
+      },
+      {
+        "id": "3-106",
+        "question": "Para que servem mangle, raw e security no iptables?",
+        "answer": "mangle altera campos ou marcas. raw permite exceções ao rastreamento de conexões. security aplica regras de controle de acesso obrigatório."
+      },
+      {
+        "id": "3-107",
+        "question": "Um Linux está roteando entre duas redes. Qual cadeia da tabela filter trata os pacotes que só atravessam a máquina?",
+        "answer": "FORWARD."
+      },
+      {
+        "id": "3-79",
+        "question": "Como calcular o número convencional de hosts e quais prefixos são exceções?",
+        "answer": "Subtraia 2 do total pelos endereços de rede e broadcast. /31 pode usar ambos os endereços em enlaces ponto a ponto, e /32 representa um único endereço."
+      }
+    ],
+    "topics": []
   }
 ]

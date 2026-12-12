@@ -127,17 +127,23 @@ async function start() {
   try {
     const response = await fetch('./cards.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const labs = await response.json();
-    const all = { title: 'Todos os cartões', allCards: labs.flatMap(collectCards) };
+    const decks = await response.json();
+    const all = { title: 'Todos os cartões', allCards: decks.flatMap(collectCards) };
+    const labs = decks.filter(deck => !deck.standalone);
+    const allLabs = { title: 'Todos os LABs', allCards: labs.flatMap(lab => lab.allCards) };
+    ui.decks.append(studyButton(allLabs, allLabs.title));
+    for (const deck of decks) {
+      if (deck.standalone) ui.decks.append(studyButton(deck, deck.title));
+      else addLab(deck);
+    }
     ui.decks.append(studyButton(all, all.title));
-    for (const lab of labs) addLab(lab);
     ui.status.hidden = true;
     try {
       learned = new Set(JSON.parse(localStorage.getItem(storageKey) ?? '[]'));
     } catch {
       showStatus('O progresso anterior não pôde ser carregado.');
     }
-    startSession(all);
+    startSession(allLabs);
     ui.study.hidden = false;
     ui.library.hidden = false;
   } catch {
