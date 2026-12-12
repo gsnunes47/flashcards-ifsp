@@ -17,6 +17,7 @@ function showStatus(message) {
 }
 
 function setAnswerVisible(visible) {
+  ui.card.setAttribute('data-face', visible ? 'answer' : 'question');
   ui.answer.hidden = !visible;
   ui.grades.hidden = !visible;
   ui.flip.setAttribute('aria-expanded', String(visible));
