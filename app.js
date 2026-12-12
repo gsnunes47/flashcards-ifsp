@@ -1,7 +1,7 @@
 const ui = Object.fromEntries(
   ['status', 'study', 'library', 'decks', 'scope', 'pending', 'shuffle', 'position',
     'progress-text', 'progress', 'card', 'side', 'question', 'answer', 'flip', 'grades',
-    'wrong', 'hard', 'learn', 'complete'].map(id => [id, document.getElementById(id)])
+    'wrong', 'hard', 'learn', 'complete', 'fullscreen'].map(id => [id, document.getElementById(id)])
 );
 
 const storageKey = 'flashcards-ifsp-learned-v1';
@@ -9,6 +9,7 @@ const counters = [];
 let learned = new Set();
 let currentScope;
 let queue = [];
+let focusTrigger;
 
 function showStatus(message) {
   ui.status.textContent = message;
@@ -75,6 +76,26 @@ function grade(result) {
   (queue.length ? ui.flip : ui.scope).focus({ preventScroll: true });
 }
 
+function enterFocus(trigger) {
+  focusTrigger = trigger;
+  document.body.classList.add('study-focus');
+  ui.fullscreen.textContent = 'Voltar aos baralhos';
+  ui.scope.focus();
+  if (document.fullscreenEnabled && !document.fullscreenElement) {
+    // O navegador pode recusar a tela cheia. Nesse caso, o modo de estudo usa a área disponível.
+    document.documentElement.requestFullscreen().catch(() => {});
+  }
+}
+
+function leaveFocus() {
+  document.body.classList.remove('study-focus');
+  ui.fullscreen.textContent = 'Tela cheia';
+  focusTrigger?.focus();
+  if (document.fullscreenElement === document.documentElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
 function addCounter(container, scope) {
   const count = document.createElement('span');
   count.className = 'count';
@@ -92,8 +113,7 @@ function studyButton(scope, title, showCount = true) {
   if (showCount) addCounter(button, scope);
   button.addEventListener('click', () => {
     startSession(scope);
-    ui.study.scrollIntoView({ block: 'start' });
-    ui.scope.focus({ preventScroll: true });
+    enterFocus(button);
   });
   return button;
 }
@@ -151,6 +171,18 @@ async function start() {
   }
 }
 
+ui.fullscreen.addEventListener('click', () => {
+  if (document.body.classList.contains('study-focus')) leaveFocus();
+  else enterFocus(ui.fullscreen);
+});
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && document.body.classList.contains('study-focus')) leaveFocus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !document.fullscreenElement && document.body.classList.contains('study-focus')) {
+    leaveFocus();
+  }
+});
 ui.pending.addEventListener('change', () => startSession(currentScope));
 ui.flip.addEventListener('click', () => setAnswerVisible(ui.answer.hidden));
 for (const result of ['wrong', 'hard', 'learn']) {

@@ -59,3 +59,11 @@ details > .scope-button { margin-bottom: .45rem; }
 }
 
 #decks > .scope-button:not(:first-child) { margin-top: .6rem; }
+
+.study-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: .75rem; }
+.study-heading #scope { margin: 0; }
+#fullscreen { flex-shrink: 0; font-size: .9rem; }
+.study-focus header, .study-focus #library, .study-focus .toolbar { display: none; }
+.study-focus main { padding-top: max(1rem, env(safe-area-inset-top)); }
+.study-focus .card { min-height: clamp(11rem, 36vh, 21rem); }
+.study-focus #complete { min-height: 0; }
