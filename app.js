@@ -1,47 +1,126 @@
 const ui = Object.fromEntries(
-  ['status', 'study', 'deck', 'shuffle', 'position', 'progress-text', 'progress',
-    'side', 'question', 'answer', 'flip', 'learn', 'previous', 'next']
-    .map(id => [id, document.getElementById(id)])
+  ['status', 'study', 'library', 'decks', 'scope', 'pending', 'shuffle', 'position',
+    'progress-text', 'progress', 'card', 'side', 'question', 'answer', 'flip', 'grades',
+    'wrong', 'hard', 'learn', 'complete'].map(id => [id, document.getElementById(id)])
 );
 
 const storageKey = 'flashcards-ifsp-learned-v1';
+const counters = [];
 let learned = new Set();
-let decks;
-let cards;
-let index = 0;
+let currentScope;
+let queue = [];
 
-function showCard() {
-  const card = cards[index];
-  ui.question.textContent = card.question;
-  ui.answer.textContent = card.answer;
-  setAnswerVisible(false);
-  ui.position.textContent = `Cartão ${index + 1} de ${cards.length}`;
-  ui.previous.disabled = index === 0;
-  ui.next.disabled = index === cards.length - 1;
-  showProgress();
+function showStatus(message) {
+  ui.status.textContent = message;
+  ui.status.hidden = false;
 }
 
 function setAnswerVisible(visible) {
   ui.answer.hidden = !visible;
+  ui.grades.hidden = !visible;
   ui.flip.setAttribute('aria-expanded', String(visible));
   ui.flip.textContent = visible ? 'Ocultar resposta' : 'Mostrar resposta';
   ui.side.textContent = visible ? 'Pergunta e resposta' : 'Pergunta';
 }
 
-function showProgress() {
-  const marked = learned.has(cards[index].id);
-  const count = cards.filter(card => learned.has(card.id)).length;
-  ui.learn.setAttribute('aria-pressed', String(marked));
-  ui.learn.textContent = marked ? '✓ Aprendi' : 'Aprendi';
-  ui.progress.max = cards.length;
-  ui.progress.value = count;
-  ui['progress-text'].textContent = `${count} aprendidos`;
+function showCard() {
+  const card = queue[0];
+  ui.position.textContent = queue.length === 1 ? '1 cartão na fila' : `${queue.length} cartões na fila`;
+  ui.card.hidden = !card;
+  ui.flip.hidden = !card;
+  ui.complete.hidden = Boolean(card);
+  setAnswerVisible(false);
+  if (card) {
+    ui.question.textContent = card.question;
+    ui.answer.textContent = card.answer;
+  }
 }
 
-function selectDeck() {
-  cards = [...decks.find(deck => deck.id === ui.deck.value).cards];
-  index = 0;
+function refreshProgress() {
+  for (const { scope, label } of counters) {
+    const count = scope.allCards.filter(card => learned.has(card.id)).length;
+    label.textContent = `${count}/${scope.allCards.length}`;
+  }
+  const count = currentScope.allCards.filter(card => learned.has(card.id)).length;
+  ui['progress-text'].textContent = `${count}/${currentScope.allCards.length} aprendidos`;
+  ui.progress.max = currentScope.allCards.length;
+  ui.progress.value = count;
+}
+
+function startSession(scope) {
+  currentScope = scope;
+  ui.scope.textContent = scope.title;
+  queue = scope.allCards.filter(card => !ui.pending.checked || !learned.has(card.id));
+  refreshProgress();
   showCard();
+}
+
+function grade(result) {
+  const card = queue.shift();
+  if (result === 'learn') {
+    learned.add(card.id);
+  } else {
+    learned.delete(card.id);
+    const position = result === 'hard' ? 5 : queue.length;
+    queue.splice(position, 0, card);
+  }
+  try {
+    localStorage.setItem(storageKey, JSON.stringify([...learned]));
+  } catch {
+    showStatus('O navegador não conseguiu salvar o progresso. Ele ficará disponível nesta sessão.');
+  }
+  refreshProgress();
+  showCard();
+  ui.study.scrollIntoView({ block: 'nearest' });
+  (queue.length ? ui.flip : ui.scope).focus({ preventScroll: true });
+}
+
+function addCounter(container, scope) {
+  const count = document.createElement('span');
+  count.className = 'count';
+  container.append(count);
+  counters.push({ scope, label: count });
+}
+
+function studyButton(scope, title, showCount = true) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'scope-button';
+  const label = document.createElement('span');
+  label.textContent = title;
+  button.append(label);
+  if (showCount) addCounter(button, scope);
+  button.addEventListener('click', () => {
+    startSession(scope);
+    ui.study.scrollIntoView({ block: 'start' });
+    ui.scope.focus({ preventScroll: true });
+  });
+  return button;
+}
+
+function addTopic(parent, topic) {
+  const row = document.createElement('div');
+  row.className = 'topic';
+  row.append(studyButton(topic, topic.title));
+  for (const nested of topic.topics) addTopic(row, nested);
+  parent.append(row);
+}
+
+function addLab(lab) {
+  const details = document.createElement('details');
+  const summary = document.createElement('summary');
+  const title = document.createElement('span');
+  title.textContent = lab.title;
+  summary.append(title);
+  addCounter(summary, lab);
+  details.append(summary, studyButton(lab, 'Estudar LAB completo', false));
+  for (const topic of lab.topics) addTopic(details, topic);
+  ui.decks.append(details);
+}
+
+function collectCards(scope) {
+  scope.allCards = [...scope.cards, ...scope.topics.flatMap(collectCards)];
+  return scope.allCards;
 }
 
 async function start() {
@@ -49,52 +128,33 @@ async function start() {
     const response = await fetch('./cards.json');
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const labs = await response.json();
-    const all = labs.flatMap(lab => lab.cards);
-    decks = [{ id: 'all', title: 'Todos os cartões', cards: all }, ...labs];
-    for (const deck of decks) {
-      ui.deck.add(new Option(deck.title, deck.id));
-    }
+    const all = { title: 'Todos os cartões', allCards: labs.flatMap(collectCards) };
+    ui.decks.append(studyButton(all, all.title));
+    for (const lab of labs) addLab(lab);
+    ui.status.hidden = true;
     try {
       learned = new Set(JSON.parse(localStorage.getItem(storageKey) ?? '[]'));
     } catch {
-      ui.status.textContent = 'O progresso anterior não pôde ser carregado.';
+      showStatus('O progresso anterior não pôde ser carregado.');
     }
-    if (ui.status.textContent === 'Carregando cartões…') ui.status.hidden = true;
-    selectDeck();
+    startSession(all);
     ui.study.hidden = false;
+    ui.library.hidden = false;
   } catch {
-    ui.status.textContent = 'Não foi possível carregar os cartões. Recarregue a página para tentar novamente.';
+    showStatus('Não foi possível carregar os cartões. Recarregue a página para tentar novamente.');
   }
 }
 
-ui.deck.addEventListener('change', selectDeck);
+ui.pending.addEventListener('change', () => startSession(currentScope));
 ui.flip.addEventListener('click', () => setAnswerVisible(ui.answer.hidden));
-ui.learn.addEventListener('click', () => {
-  const id = cards[index].id;
-  if (learned.has(id)) learned.delete(id);
-  else learned.add(id);
-  try {
-    localStorage.setItem(storageKey, JSON.stringify([...learned]));
-  } catch {
-    ui.status.textContent = 'O navegador não conseguiu salvar o progresso. Ele ficará disponível nesta sessão.';
-    ui.status.hidden = false;
-  }
-  showProgress();
-});
-ui.previous.addEventListener('click', () => {
-  index -= 1;
-  showCard();
-});
-ui.next.addEventListener('click', () => {
-  index += 1;
-  showCard();
-});
+for (const result of ['wrong', 'hard', 'learn']) {
+  ui[result].addEventListener('click', () => grade(result));
+}
 ui.shuffle.addEventListener('click', () => {
-  for (let i = cards.length - 1; i > 0; i -= 1) {
+  for (let i = queue.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
+    [queue[i], queue[j]] = [queue[j], queue[i]];
   }
-  index = 0;
   showCard();
 });
 

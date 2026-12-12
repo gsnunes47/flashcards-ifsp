@@ -17,28 +17,33 @@
     <p id="status" role="status">Carregando cartões…</p>
     <section id="study" hidden aria-label="Área de revisão">
       <div class="toolbar">
-        <label>Baralho <select id="deck"></select></label>
+        <label class="pending"><input id="pending" type="checkbox" checked> Só pendentes</label>
         <button type="button" id="shuffle">Embaralhar</button>
       </div>
+      <h2 id="scope" tabindex="-1"></h2>
       <div class="summary">
-        <span id="position"></span>
-        <span id="progress-text" aria-live="polite"></span>
+        <span id="position" aria-live="polite"></span>
+        <span id="progress-text"></span>
       </div>
-      <progress id="progress" aria-label="Cartões marcados como aprendidos"></progress>
-      <article class="card" aria-live="polite" aria-atomic="true">
+      <progress id="progress" aria-label="Cartões aprendidos"></progress>
+      <article id="card" class="card" aria-live="polite" aria-atomic="true">
         <p class="eyebrow" id="side">Pergunta</p>
-        <h2 id="question"></h2>
+        <h3 id="question"></h3>
         <p id="answer" hidden></p>
       </article>
-      <div class="actions">
-        <button type="button" id="flip" class="primary" aria-controls="answer" aria-expanded="false">Mostrar resposta</button>
-        <button type="button" id="learn" aria-pressed="false">Aprendi</button>
+      <button type="button" id="flip" class="primary" aria-controls="answer" aria-expanded="false">Mostrar resposta</button>
+      <div id="grades" class="actions" hidden aria-label="Avaliar cartão">
+        <button type="button" id="wrong">Errei</button>
+        <button type="button" id="hard">Difícil</button>
+        <button type="button" id="learn">Aprendi</button>
       </div>
-      <nav aria-label="Navegação entre cartões">
-        <button type="button" id="previous">← Anterior</button>
-        <button type="button" id="next">Próximo →</button>
-      </nav>
+      <p id="complete" class="card" hidden>Você concluiu esta sessão.</p>
     </section>
+    <nav id="library" hidden aria-labelledby="library-title">
+      <h2 id="library-title">Baralhos</h2>
+      <p class="legend">Aprendidos / total</p>
+      <div id="decks"></div>
+    </nav>
   </main>
 </body>
 </html>
