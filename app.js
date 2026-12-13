@@ -6,6 +6,29 @@ const ui = Object.fromEntries(
 
 const storageKey = 'flashcards-ifsp-learned-v1';
 const counters = [];
+let revealed = false;
+let nextRevealAt = 0;
+const themeKey = 'flashcards-ifsp-theme';
+
+function applyTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const light = theme === 'light';
+  const toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.textContent = light ? '☾ Escuro' : '☀ Claro';
+    toggle.setAttribute('aria-pressed', String(light));
+  }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f6f5f1' : '#12151c');
+}
+
+let initialTheme = 'dark';
+try { initialTheme = localStorage.getItem(themeKey) === 'light' ? 'light' : 'dark'; } catch {}
+applyTheme(initialTheme);
+document.getElementById('theme-toggle')?.addEventListener('click', () => {
+  const theme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  applyTheme(theme);
+  try { localStorage.setItem(themeKey, theme); } catch {}
+});
 let learned = new Set();
 let currentScope;
 let queue = [];
@@ -17,6 +40,9 @@ function showStatus(message) {
 }
 
 function setAnswerVisible(visible) {
+  revealed = Boolean(visible && queue.length);
+  visible = revealed;
+  ui.answer.textContent = visible ? queue[0].answer : '';
   ui.card.setAttribute('data-face', visible ? 'answer' : 'question');
   ui.answer.hidden = !visible;
   ui.grades.hidden = !visible;
@@ -34,7 +60,7 @@ function showCard() {
   setAnswerVisible(false);
   if (card) {
     ui.question.textContent = card.question;
-    ui.answer.textContent = card.answer;
+    ui.answer.textContent = '';
   }
 }
 
@@ -58,6 +84,9 @@ function startSession(scope) {
 }
 
 function grade(result) {
+  if (!revealed || !queue.length) return;
+  setAnswerVisible(false);
+  nextRevealAt = performance.now() + 350;
   const card = queue.shift();
   if (result === 'learn') {
     learned.add(card.id);
@@ -74,7 +103,7 @@ function grade(result) {
   refreshProgress();
   showCard();
   ui.study.scrollIntoView({ block: 'nearest' });
-  (queue.length ? ui.flip : ui.scope).focus({ preventScroll: true });
+  ui.scope.focus({ preventScroll: true });
 }
 
 function enterFocus(trigger) {
@@ -247,7 +276,10 @@ document.addEventListener('keydown', event => {
   }
 });
 ui.pending.addEventListener('change', () => startSession(currentScope));
-ui.flip.addEventListener('click', () => setAnswerVisible(ui.answer.hidden));
+ui.flip.addEventListener('click', event => {
+  if (!queue.length || (event.detail > 0 && performance.now() < nextRevealAt)) return;
+  setAnswerVisible(!revealed);
+});
 for (const result of ['wrong', 'hard', 'learn']) {
   ui[result].addEventListener('click', () => grade(result));
 }
