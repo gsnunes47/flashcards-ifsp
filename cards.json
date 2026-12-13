@@ -978,6 +978,506 @@
     ]
   },
   {
+    "id": "lab-4",
+    "title": "LAB 4 - Pedagogia",
+    "cards": [],
+    "topics": [
+      {
+        "id": "lab-4-topic-1",
+        "title": "Tendências pedagógicas",
+        "cards": [
+          {
+            "id": "4-1",
+            "question": "Pedagogia tradicional: qual é o centro do ensino?",
+            "answer": "Professor, autoridade e transmissão de conhecimento."
+          },
+          {
+            "id": "4-2",
+            "question": "Pedagogia escolanovista: qual é o centro do ensino?",
+            "answer": "Aluno, experiência e descoberta."
+          },
+          {
+            "id": "4-3",
+            "question": "Pedagogia tecnicista: qual é o foco?",
+            "answer": "Eficiência, produtividade e padronização."
+          },
+          {
+            "id": "4-4",
+            "question": "Paulo Freire: principais conceitos?",
+            "answer": "Diálogo, autonomia e consciência crítica."
+          },
+          {
+            "id": "4-5",
+            "question": "Saviani: principais conceitos?",
+            "answer": "Pedagogia histórico-crítica, conhecimento e transformação social."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-4-topic-2",
+        "title": "Autores e currículo",
+        "cards": [
+          {
+            "id": "4-6",
+            "question": "Piaget: principais conceitos?",
+            "answer": "Desenvolvimento cognitivo, estágios, assimilação e acomodação."
+          },
+          {
+            "id": "4-7",
+            "question": "Vygotsky: principais conceitos?",
+            "answer": "Interação social, mediação e zona de desenvolvimento proximal."
+          },
+          {
+            "id": "4-8",
+            "question": "Wallon: principais conceitos?",
+            "answer": "Afetividade, emoção e movimento."
+          },
+          {
+            "id": "4-9",
+            "question": "O que é a zona de desenvolvimento proximal?",
+            "answer": "Distância entre o que o aluno realiza sozinho e com ajuda."
+          },
+          {
+            "id": "4-10",
+            "question": "Sacristán está associado a qual temática?",
+            "answer": "Currículo, incluindo o currículo oculto."
+          },
+          {
+            "id": "4-11",
+            "question": "O que é currículo oculto?",
+            "answer": "Valores e comportamentos aprendidos fora do currículo formal."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-4-topic-3",
+        "title": "Avaliação e politecnia",
+        "cards": [
+          {
+            "id": "4-12",
+            "question": "Avaliação diagnóstica: finalidade?",
+            "answer": "Identificar conhecimentos prévios."
+          },
+          {
+            "id": "4-13",
+            "question": "Avaliação formativa: finalidade?",
+            "answer": "Acompanhar e melhorar a aprendizagem durante o processo."
+          },
+          {
+            "id": "4-14",
+            "question": "Avaliação somativa: finalidade?",
+            "answer": "Verificar os resultados finais da aprendizagem."
+          },
+          {
+            "id": "4-15",
+            "question": "O que é politecnia?",
+            "answer": "Domínio dos fundamentos científicos do trabalho, integrando teoria e prática."
+          }
+        ],
+        "topics": []
+      }
+    ]
+  },
+  {
+    "id": "lab-5",
+    "title": "LAB 5 - Legislação",
+    "cards": [],
+    "topics": [
+      {
+        "id": "lab-5-topic-1",
+        "title": "Lei 11.892",
+        "cards": [
+          {
+            "id": "5-1",
+            "question": "Qual é a natureza jurídica dos Institutos Federais?",
+            "answer": "Autarquias federais."
+          },
+          {
+            "id": "5-2",
+            "question": "Percentual mínimo de vagas dos IFs para educação técnica de nível médio?",
+            "answer": "50%, prioritariamente na forma integrada para concluintes do ensino fundamental e público da EJA."
+          },
+          {
+            "id": "5-3",
+            "question": "Percentual mínimo de vagas dos IFs para formação de professores?",
+            "answer": "20%."
+          },
+          {
+            "id": "5-4",
+            "question": "Colégio de Dirigentes: caráter?",
+            "answer": "Consultivo."
+          },
+          {
+            "id": "5-5",
+            "question": "Conselho Superior: caráter?",
+            "answer": "Consultivo e deliberativo."
+          },
+          {
+            "id": "5-6",
+            "question": "Qual é o órgão executivo do Instituto Federal?",
+            "answer": "Reitoria."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-5-topic-2",
+        "title": "Constituição e LDB",
+        "cards": [
+          {
+            "id": "5-7",
+            "question": "Quais são os três pilares da educação superior?",
+            "answer": "Ensino, pesquisa e extensão (indissociabilidade prevista para universidades no art. 207 da Constituição)."
+          },
+          {
+            "id": "5-8",
+            "question": "Segundo a Constituição, de quem é o dever da educação?",
+            "answer": "Estado e família."
+          },
+          {
+            "id": "5-9",
+            "question": "Qual é a faixa etária da educação básica obrigatória?",
+            "answer": "Dos 4 aos 17 anos."
+          },
+          {
+            "id": "5-10",
+            "question": "Quais são os níveis da educação escolar segundo a LDB?",
+            "answer": "Educação básica e educação superior."
+          },
+          {
+            "id": "5-11",
+            "question": "Quais são as etapas da educação básica?",
+            "answer": "Educação infantil, ensino fundamental e ensino médio."
+          },
+          {
+            "id": "5-12",
+            "question": "Quais etapas são prioritárias para os municípios?",
+            "answer": "Educação infantil e ensino fundamental."
+          },
+          {
+            "id": "5-13",
+            "question": "Quais etapas são prioritárias para os estados?",
+            "answer": "Ensino fundamental e ensino médio."
+          },
+          {
+            "id": "5-14",
+            "question": "A articulação da EJA com a educação profissional é obrigatória?",
+            "answer": "Não. É preferencial."
+          },
+          {
+            "id": "5-15",
+            "question": "Na avaliação escolar, quais aspectos devem prevalecer?",
+            "answer": "Qualitativos sobre quantitativos; resultados do período sobre provas finais."
+          },
+          {
+            "id": "5-16",
+            "question": "Quando devem ocorrer os estudos de recuperação?",
+            "answer": "Obrigatoriamente, preferencialmente em paralelo ao período letivo."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-5-topic-3",
+        "title": "Administração pública e Lei 8.112",
+        "cards": [
+          {
+            "id": "5-17",
+            "question": "O que significa LIMPE?",
+            "answer": "Legalidade, Impessoalidade, Moralidade, Publicidade e Eficiência."
+          },
+          {
+            "id": "5-18",
+            "question": "Favorecer amigos na administração pública viola diretamente qual princípio?",
+            "answer": "Impessoalidade."
+          },
+          {
+            "id": "5-19",
+            "question": "Lei 8.112: o que é nomeação?",
+            "answer": "Ato de provimento do cargo público."
+          },
+          {
+            "id": "5-20",
+            "question": "Lei 8.112: o que é posse?",
+            "answer": "Aceitação formal das atribuições do cargo."
+          },
+          {
+            "id": "5-21",
+            "question": "Lei 8.112: o que é exercício?",
+            "answer": "Início efetivo das atividades do cargo."
+          },
+          {
+            "id": "5-22",
+            "question": "Qual é o prazo para tomar posse?",
+            "answer": "30 dias após a publicação do ato de provimento."
+          },
+          {
+            "id": "5-23",
+            "question": "Qual é o prazo para entrar em exercício?",
+            "answer": "15 dias após a posse."
+          },
+          {
+            "id": "5-24",
+            "question": "Exoneração versus demissão?",
+            "answer": "Exoneração não é punição; demissão é penalidade disciplinar."
+          },
+          {
+            "id": "5-25",
+            "question": "Qual é a validade máxima inicial de um concurso público?",
+            "answer": "2 anos, prorrogável uma vez por igual período."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-5-topic-4",
+        "title": "ECA",
+        "cards": [
+          {
+            "id": "5-26",
+            "question": "Segundo o ECA, qual é a faixa etária da criança?",
+            "answer": "Até 12 anos incompletos."
+          },
+          {
+            "id": "5-27",
+            "question": "Segundo o ECA, qual é a faixa etária do adolescente?",
+            "answer": "Dos 12 aos 18 anos incompletos."
+          },
+          {
+            "id": "5-28",
+            "question": "Quais são as três características do Conselho Tutelar?",
+            "answer": "Permanente, autônomo e não jurisdicional."
+          },
+          {
+            "id": "5-29",
+            "question": "O que significa não jurisdicional?",
+            "answer": "Não exerce a função de julgamento própria do Poder Judiciário."
+          }
+        ],
+        "topics": []
+      }
+    ]
+  },
+  {
+    "id": "lab-6",
+    "title": "LAB 6 - Inteligência Artificial",
+    "cards": [],
+    "topics": [
+      {
+        "id": "lab-6-topic-1",
+        "title": "Fundamentos",
+        "cards": [
+          {
+            "id": "6-1",
+            "question": "Qual é a relação entre IA, Machine Learning e Deep Learning?",
+            "answer": "Deep Learning é subconjunto de Machine Learning, que é subconjunto de IA."
+          },
+          {
+            "id": "6-2",
+            "question": "O que caracteriza o aprendizado supervisionado?",
+            "answer": "Treinamento com dados acompanhados de respostas conhecidas."
+          },
+          {
+            "id": "6-3",
+            "question": "O que caracteriza o aprendizado não supervisionado?",
+            "answer": "Descoberta de padrões em dados sem respostas previamente fornecidas."
+          },
+          {
+            "id": "6-4",
+            "question": "O que caracteriza o aprendizado por reforço?",
+            "answer": "Agente aprende interagindo com o ambiente e recebendo recompensas."
+          },
+          {
+            "id": "6-5",
+            "question": "Classificação versus regressão?",
+            "answer": "Classificação prevê categorias; regressão prevê valores contínuos."
+          },
+          {
+            "id": "6-6",
+            "question": "O que é clustering?",
+            "answer": "Agrupamento de dados semelhantes."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-6-topic-2",
+        "title": "Generalização",
+        "cards": [
+          {
+            "id": "6-7",
+            "question": "O que é overfitting?",
+            "answer": "Ajuste excessivo aos dados de treinamento e baixa generalização."
+          },
+          {
+            "id": "6-8",
+            "question": "O que é underfitting?",
+            "answer": "Modelo incapaz de aprender adequadamente os padrões dos dados."
+          },
+          {
+            "id": "6-9",
+            "question": "Qual técnica combate o overfitting penalizando a complexidade?",
+            "answer": "Regularização."
+          },
+          {
+            "id": "6-10",
+            "question": "O que é generalização?",
+            "answer": "Capacidade de apresentar bom desempenho em dados inéditos."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-6-topic-3",
+        "title": "Redes neurais",
+        "cards": [
+          {
+            "id": "6-11",
+            "question": "Qual é a função dos pesos de uma rede neural?",
+            "answer": "Determinar a influência das entradas."
+          },
+          {
+            "id": "6-12",
+            "question": "Qual é a função de ativação?",
+            "answer": "Transformar a saída do neurônio, podendo introduzir não linearidade."
+          },
+          {
+            "id": "6-13",
+            "question": "O que é forward propagation?",
+            "answer": "Processamento das entradas pela rede para gerar uma previsão."
+          },
+          {
+            "id": "6-14",
+            "question": "O que é a função de perda (loss)?",
+            "answer": "Função que mede o erro da previsão."
+          },
+          {
+            "id": "6-15",
+            "question": "Qual é a função do backpropagation?",
+            "answer": "Calcular gradientes propagando-os da saída para as camadas anteriores."
+          },
+          {
+            "id": "6-16",
+            "question": "Qual é a função do gradient descent?",
+            "answer": "Atualizar os parâmetros utilizando gradientes para minimizar a perda."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-6-topic-4",
+        "title": "Reforço e algoritmos",
+        "cards": [
+          {
+            "id": "6-17",
+            "question": "O que é uma política no aprendizado por reforço?",
+            "answer": "Estratégia utilizada pelo agente para escolher ações."
+          },
+          {
+            "id": "6-18",
+            "question": "O que Q(s,a) representa no Q-Learning ótimo?",
+            "answer": "Retorno acumulado esperado da ação a no estado s, seguindo a política ótima depois."
+          },
+          {
+            "id": "6-19",
+            "question": "K-Means: finalidade e tipo de aprendizado?",
+            "answer": "Agrupamento não supervisionado."
+          },
+          {
+            "id": "6-20",
+            "question": "KNN: finalidade e tipo de aprendizado?",
+            "answer": "Classificação ou regressão supervisionada baseada nos vizinhos próximos."
+          },
+          {
+            "id": "6-21",
+            "question": "O que K representa no K-Means?",
+            "answer": "Quantidade de grupos."
+          },
+          {
+            "id": "6-22",
+            "question": "O que K representa no KNN?",
+            "answer": "Quantidade de vizinhos consultados."
+          },
+          {
+            "id": "6-23",
+            "question": "Regressão linear: finalidade?",
+            "answer": "Previsão de valores contínuos."
+          },
+          {
+            "id": "6-24",
+            "question": "Regressão logística: finalidade?",
+            "answer": "Classificação, apesar do nome."
+          },
+          {
+            "id": "6-25",
+            "question": "O que é Random Forest?",
+            "answer": "Conjunto de árvores de decisão."
+          }
+        ],
+        "topics": []
+      },
+      {
+        "id": "lab-6-topic-5",
+        "title": "Métricas",
+        "cards": [
+          {
+            "id": "6-26",
+            "question": "O que é verdadeiro positivo?",
+            "answer": "Previu positivo e acertou."
+          },
+          {
+            "id": "6-27",
+            "question": "O que é verdadeiro negativo?",
+            "answer": "Previu negativo e acertou."
+          },
+          {
+            "id": "6-28",
+            "question": "O que é falso positivo?",
+            "answer": "Previu positivo, mas a realidade era negativa."
+          },
+          {
+            "id": "6-29",
+            "question": "O que é falso negativo?",
+            "answer": "Previu negativo, mas a realidade era positiva."
+          },
+          {
+            "id": "6-30",
+            "question": "Um paciente doente foi classificado como saudável. Qual erro ocorreu?",
+            "answer": "Falso negativo."
+          },
+          {
+            "id": "6-31",
+            "question": "Uma transação legítima foi classificada como fraude. Qual erro ocorreu?",
+            "answer": "Falso positivo."
+          },
+          {
+            "id": "6-32",
+            "question": "Como calcular a acurácia?",
+            "answer": "(VP + VN) / total de previsões."
+          },
+          {
+            "id": "6-33",
+            "question": "Como calcular a precisão?",
+            "answer": "VP / (VP + FP)."
+          },
+          {
+            "id": "6-34",
+            "question": "Como calcular o recall?",
+            "answer": "VP / (VP + FN)."
+          },
+          {
+            "id": "6-35",
+            "question": "O que é F1-Score?",
+            "answer": "Média harmônica entre precisão e recall."
+          }
+        ],
+        "topics": []
+      }
+    ]
+  },
+  {
     "id": "complementos",
     "title": "Complementos",
     "standalone": true,
