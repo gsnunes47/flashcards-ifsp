@@ -139,6 +139,67 @@ function addLab(lab) {
   ui.decks.append(details);
 }
 
+function addLabPicker(labs) {
+  const fieldset = document.createElement('fieldset');
+  fieldset.style.cssText = 'border:1px solid var(--border);border-radius:.65rem;padding:.75rem;margin:0 0 .75rem;min-width:0';
+  const legend = document.createElement('legend');
+  legend.textContent = 'Combinar LABs';
+  fieldset.append(legend);
+  const selections = [];
+  const controls = document.createElement('div');
+  controls.style.cssText = 'display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0';
+  const selectAll = document.createElement('button');
+  selectAll.type = 'button';
+  selectAll.textContent = 'Selecionar todos';
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.textContent = 'Limpar';
+  controls.append(selectAll, clear);
+  fieldset.append(controls);
+  for (const lab of labs) {
+    const label = document.createElement('label');
+    label.className = 'pending';
+    label.style.cssText = 'display:flex;cursor:pointer';
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.value = lab.id;
+    const title = document.createElement('span');
+    title.textContent = lab.title;
+    label.append(input, title);
+    fieldset.append(label);
+    selections.push({ lab, input });
+  }
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'scope-button primary';
+  const selected = () => selections.filter(({ input }) => input.checked).map(({ lab }) => lab);
+  const cardsFor = chosen => [...new Map(chosen.flatMap(lab => lab.allCards).map(card => [card.id, card])).values()];
+  function refreshSelection() {
+    const chosen = selected();
+    const count = cardsFor(chosen).length;
+    button.disabled = !chosen.length;
+    button.textContent = chosen.length ? `Estudar seleção (${chosen.length} LABs · ${count} cartões)` : 'Selecione os LABs para estudar';
+  }
+  for (const { input } of selections) input.addEventListener('change', refreshSelection);
+  selectAll.addEventListener('click', () => {
+    for (const { input } of selections) input.checked = true;
+    refreshSelection();
+  });
+  clear.addEventListener('click', () => {
+    for (const { input } of selections) input.checked = false;
+    refreshSelection();
+  });
+  button.addEventListener('click', () => {
+    const chosen = selected();
+    if (!chosen.length) return;
+    startSession({ title: chosen.map(lab => lab.title).join(' + '), allCards: cardsFor(chosen) });
+    enterFocus(button);
+  });
+  fieldset.append(button);
+  refreshSelection();
+  ui.decks.append(fieldset);
+}
+
 function collectCards(scope) {
   scope.allCards = [...scope.cards, ...scope.topics.flatMap(collectCards)];
   return scope.allCards;
@@ -152,6 +213,7 @@ async function start() {
     const all = { title: 'Todos os cartões', allCards: decks.flatMap(collectCards) };
     const labs = decks.filter(deck => !deck.standalone);
     const allLabs = { title: 'Todos os LABs', allCards: labs.flatMap(lab => lab.allCards) };
+    addLabPicker(labs);
     ui.decks.append(studyButton(allLabs, allLabs.title));
     for (const deck of decks) {
       if (deck.standalone) ui.decks.append(studyButton(deck, deck.title));
