@@ -130,6 +130,126 @@
             "id": "2-13",
             "question": "Qual é a função da camada 7 do modelo OSI?",
             "answer": "Aplicação. Fornece protocolos de comunicação às aplicações, como HTTP."
+          },
+          {
+            "id": "osi-extra-1",
+            "question": "Qual é o número da camada Física?",
+            "answer": "1."
+          },
+          {
+            "id": "osi-extra-2",
+            "question": "Qual é o número da camada de Enlace?",
+            "answer": "2."
+          },
+          {
+            "id": "osi-extra-3",
+            "question": "Qual é o número da camada de Rede?",
+            "answer": "3."
+          },
+          {
+            "id": "osi-extra-4",
+            "question": "Qual é o número da camada de Transporte?",
+            "answer": "4."
+          },
+          {
+            "id": "osi-extra-5",
+            "question": "Qual é o número da camada de Sessão?",
+            "answer": "5."
+          },
+          {
+            "id": "osi-extra-6",
+            "question": "Qual é o número da camada de Apresentação?",
+            "answer": "6."
+          },
+          {
+            "id": "osi-extra-7",
+            "question": "Qual é o número da camada de Aplicação?",
+            "answer": "7."
+          },
+          {
+            "id": "osi-extra-8",
+            "question": "Em qual camada OSI operam TCP e UDP?",
+            "answer": "4 — Transporte."
+          },
+          {
+            "id": "osi-extra-9",
+            "question": "Em qual camada OSI opera o IP?",
+            "answer": "3 — Rede."
+          },
+          {
+            "id": "osi-extra-10",
+            "question": "Em qual camada OSI são usados endereços MAC?",
+            "answer": "2 — Enlace."
+          },
+          {
+            "id": "osi-extra-11",
+            "question": "Em qual camada OSI operam HTTP, DNS e SMTP?",
+            "answer": "7 — Aplicação."
+          },
+          {
+            "id": "osi-extra-12",
+            "question": "Em qual camada OSI atua um hub tradicional?",
+            "answer": "1 — Física."
+          },
+          {
+            "id": "osi-extra-13",
+            "question": "Em qual camada OSI atua um switch Ethernet convencional?",
+            "answer": "2 — Enlace."
+          },
+          {
+            "id": "osi-extra-14",
+            "question": "Em qual camada OSI atua um roteador tradicional?",
+            "answer": "3 — Rede."
+          },
+          {
+            "id": "osi-extra-15",
+            "question": "Qual é a unidade de dados da camada Física?",
+            "answer": "Bits."
+          },
+          {
+            "id": "osi-extra-16",
+            "question": "Qual é a unidade de dados da camada de Enlace?",
+            "answer": "Quadros (frames)."
+          },
+          {
+            "id": "osi-extra-17",
+            "question": "Qual é a unidade de dados da camada de Rede?",
+            "answer": "Pacotes."
+          },
+          {
+            "id": "osi-extra-18",
+            "question": "Qual é a unidade de dados do TCP na camada de Transporte?",
+            "answer": "Segmentos."
+          },
+          {
+            "id": "osi-extra-19",
+            "question": "Qual é a unidade de dados do UDP na camada de Transporte?",
+            "answer": "Datagramas."
+          },
+          {
+            "id": "osi-extra-20",
+            "question": "Qual camada OSI utiliza portas TCP e UDP?",
+            "answer": "4 — Transporte."
+          },
+          {
+            "id": "osi-extra-21",
+            "question": "Qual camada OSI organiza diálogos e sincroniza sessões?",
+            "answer": "5 — Sessão."
+          },
+          {
+            "id": "osi-extra-22",
+            "question": "Qual camada OSI trata representação, compressão e criptografia no modelo conceitual?",
+            "answer": "6 — Apresentação."
+          },
+          {
+            "id": "osi-extra-23",
+            "question": "Quais são as sete camadas OSI, da 1 à 7?",
+            "answer": "Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação."
+          },
+          {
+            "id": "osi-extra-24",
+            "question": "Qual é a ordem clássica do encapsulamento, das camadas superiores ao meio físico?",
+            "answer": "Dados → segmentos TCP ou datagramas UDP → pacotes IP → quadros → bits."
           }
         ],
         "topics": []
