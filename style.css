@@ -104,3 +104,24 @@ body.study-focus { overflow: hidden; }
     to { transform: perspective(900px) rotateY(0); }
   }
 }
+
+/* Light mode retains the existing layout and accessible contrast. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  color: #20252d;
+  background: #f6f5f1;
+  --muted: #505967;
+  --border: #a9b0ba;
+  --accent: #925019;
+}
+:root[data-theme="light"] body { background: radial-gradient(ellipse at 75% 0, #f1e5d6, transparent 55%); }
+:root[data-theme="light"] button, :root[data-theme="light"] #flip[aria-expanded="true"] { background: #fff; }
+:root[data-theme="light"] .card { background: #fff; }
+:root[data-theme="light"] .primary { color: #fff; background: var(--accent); }
+:root[data-theme="light"] #learn { color: #166534; border-color: #659475; }
+:root[data-theme="light"] #wrong { color: #a32121; }
+:root[data-theme="light"] progress, :root[data-theme="light"] progress::-webkit-progress-bar { background: #dedfe3; }
+#theme-toggle { flex-shrink: 0; min-height: 44px; font-size: .85rem; }
+.study-heading { flex-wrap: wrap; }
+.study-heading #scope { flex: 1 1 12rem; }
+#card[data-face="question"] #answer { display: none !important; }
