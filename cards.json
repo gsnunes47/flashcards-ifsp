@@ -256,6 +256,96 @@
             "id": "2-34",
             "question": "Qual é a porta padrão do HTTPS?",
             "answer": "443."
+          },
+          {
+            "id": "ports-extra-1",
+            "question": "Qual é a porta padrão do TFTP?",
+            "answer": "UDP 69 (requisição inicial)."
+          },
+          {
+            "id": "ports-extra-2",
+            "question": "Qual é a porta padrão do NTP?",
+            "answer": "UDP 123."
+          },
+          {
+            "id": "ports-extra-3",
+            "question": "Qual é a porta padrão do SMB direto?",
+            "answer": "TCP 445."
+          },
+          {
+            "id": "ports-extra-4",
+            "question": "Qual é a porta padrão para submissão SMTP?",
+            "answer": "TCP 587, normalmente com STARTTLS."
+          },
+          {
+            "id": "ports-extra-5",
+            "question": "Qual é a porta SMTP com TLS implícito?",
+            "answer": "TCP 465."
+          },
+          {
+            "id": "ports-extra-6",
+            "question": "Qual é a porta padrão do IMAPS?",
+            "answer": "TCP 993."
+          },
+          {
+            "id": "ports-extra-7",
+            "question": "Qual é a porta padrão do POP3S?",
+            "answer": "TCP 995."
+          },
+          {
+            "id": "ports-extra-8",
+            "question": "Qual é a porta padrão do LDAP?",
+            "answer": "389 (normalmente TCP)."
+          },
+          {
+            "id": "ports-extra-9",
+            "question": "Qual é a porta padrão do LDAPS?",
+            "answer": "TCP 636."
+          },
+          {
+            "id": "ports-extra-10",
+            "question": "Qual é a porta padrão do RDP?",
+            "answer": "3389 (TCP e UDP)."
+          },
+          {
+            "id": "ports-extra-11",
+            "question": "Qual é a porta padrão do MySQL/MariaDB?",
+            "answer": "TCP 3306."
+          },
+          {
+            "id": "ports-extra-12",
+            "question": "Qual é a porta padrão do PostgreSQL?",
+            "answer": "TCP 5432."
+          },
+          {
+            "id": "ports-extra-13",
+            "question": "Qual é a porta padrão do SFTP?",
+            "answer": "TCP 22, sobre SSH."
+          },
+          {
+            "id": "ports-extra-14",
+            "question": "Que protocolo usa TCP 23?",
+            "answer": "Telnet."
+          },
+          {
+            "id": "ports-extra-15",
+            "question": "Que protocolo usa UDP 67 e 68?",
+            "answer": "DHCPv4."
+          },
+          {
+            "id": "ports-extra-16",
+            "question": "Que protocolo usa UDP 161 e 162?",
+            "answer": "SNMP."
+          },
+          {
+            "id": "ports-extra-17",
+            "question": "Que protocolo usa TCP 110?",
+            "answer": "POP3."
+          },
+          {
+            "id": "ports-extra-18",
+            "question": "Que protocolo usa TCP 143?",
+            "answer": "IMAP."
           }
         ],
         "topics": []
