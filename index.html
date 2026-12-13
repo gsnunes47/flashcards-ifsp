@@ -50,5 +50,29 @@
       <div id="decks"></div>
     </nav>
   </main>
+  <p id="offline-status" role="status" style="text-align:center;padding:0 1rem 1rem;font-size:.85rem">Preparando acesso offline…</p>
+  <script>
+    (async () => {
+      const status = document.getElementById('offline-status');
+      if (!('serviceWorker' in navigator)) {
+        status.textContent = 'Modo offline indisponível neste navegador.';
+        return;
+      }
+      try {
+        const registration = await navigator.serviceWorker.register('./sw.js');
+        await navigator.serviceWorker.ready;
+        const ready = () => { status.textContent = '✓ Pronto para estudar offline'; };
+        if (navigator.serviceWorker.controller) ready();
+        else navigator.serviceWorker.addEventListener('controllerchange', ready, { once: true });
+        const worker = registration.installing || registration.waiting;
+        worker?.addEventListener('statechange', () => {
+          if (worker.state === 'redundant' && !navigator.serviceWorker.controller)
+            status.textContent = 'Falha ao salvar offline. Recarregue com internet.';
+        });
+      } catch {
+        status.textContent = 'Falha ao salvar offline. Recarregue com internet.';
+      }
+    })();
+  </script>
 </body>
 </html>
